@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Flask Website</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+<body>
+    <header>
+        <h1>Welcome to Our Flask Gallery</h1>
+    </header>
+    <main>
+        <p>We will display uploaded images here!</p>
+
+        <form action="{{ url_for('main.upload') }}" method="post" enctype="multipart/form-data">
+            <label>Select image to upload:</label>
+            <input type="file" name="image" accept="image/*">
+            <button type="submit">Upload</button>
+        </form>
+
+        <section id="gallery">
+            {% if images %}
+                {% for img in images %}
+                    <img src="{{ img }}" alt="uploaded image" style="max-width:200px; margin:8px;">
+                {% endfor %}
+            {% else %}
+                <p>No images yet.</p>
+            {% endif %}
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Flask Website</p>
+    </footer>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
